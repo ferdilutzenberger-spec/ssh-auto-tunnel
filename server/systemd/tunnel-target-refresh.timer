@@ -1,0 +1,10 @@
+[Unit]
+Description=Run SSH Tunnel Target Refresh every 2 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+Unit=tunnel-target-refresh.service
+
+[Install]
+WantedBy=timers.target

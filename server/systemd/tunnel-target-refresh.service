@@ -1,0 +1,7 @@
+[Unit]
+Description=Refresh Prometheus SSH Tunnel Targets
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/ssh-tunnel-hub/server/monitoring
+ExecStart=/opt/ssh-tunnel-hub/server/monitoring/generate_targets.sh
