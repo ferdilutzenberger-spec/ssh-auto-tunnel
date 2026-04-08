@@ -46,13 +46,35 @@ Siehe `client/examples/rsync_via_bastion.sh`
 
 ## Monitoring (Server)
 
-- Grafana: http://SERVER_IP:3000 (Default: admin/admin)
-- Prometheus: http://SERVER_IP:9090
-- Loki: http://SERVER_IP:3100
+- Grafana: http://127.0.0.1:3000 (Default: admin/admin)
+- Prometheus: http://127.0.0.1:9090
+- Loki: http://127.0.0.1:3100
 
 Dashboards:
 - Node Exporter (Server Health)
 - SSH Tunnel TCP Probes (Blackbox Exporter): prüft `127.0.0.1:22xx` Ports auf dem Server
 - SSHD Logs in Grafana via Loki (auth.log / journald via promtail)
 
-Hinweis: Für produktiv bitte Grafana-Passwort ändern und ggf. Monitoring-Ports per Firewall einschränken.
+### Sicherheit: Lokale Container-Ports
+
+Die Docker-Container-Ports sind **nur auf 127.0.0.1 gebunden** — also nur vom Server selbst erreichbar:
+- Grafana: `127.0.0.1:3000`
+- Prometheus: `127.0.0.1:9090`
+- Blackbox: `127.0.0.1:9115`
+- Loki: `127.0.0.1:3100`
+
+Wenn du von außen auf die UIs zugreifen möchtest, nutze einen **SSH-Tunnel**:
+
+```bash
+# Grafana von außen erreichbar machen
+ssh -L 3000:127.0.0.1:3000 user@SERVER_IP
+
+# Dann im Browser: http://localhost:3000
+```
+
+Das ist sicherer als direkte Exposition im Netz und verhindert unerwünschte Zugriffe auf die Monitoring-Interfaces.
+
+**Wichtig für produktiv:**
+- Grafana-Passwort ändern (`admin` ist Default)
+- SSH Tunnel verwenden statt direktem Netzwerkzugriff
+- Optional: Firewall-Regeln setzen für zusätzliche Defense-in-Depth
